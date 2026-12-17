@@ -2,7 +2,7 @@
 
 Apresentação corporativa do **Star Bem** — programa de bem-estar e saúde psicossocial, uma iniciativa da **Associação Volvo**, alinhado às diretrizes da **NR-1** (riscos psicossociais).
 
-Formato **deck de slides** (uma tela por vez, em tela cheia), animado, para projetar em reunião. Navegação por setas ← →, teclado, clique nos pontos ou swipe no celular. 12 slides, do contexto legal ao cronograma, atividades, ação social e indicadores.
+Formato **deck de slides** (uma tela por vez, em tela cheia), animado, para projetar em reunião. Navegação por setas ← →, teclado, clique nos pontos ou swipe no celular. No canto superior direito: botão de tela cheia e menu de 3 pontinhos com a opção de baixar em PDF. 14 slides, do contexto legal ao cronograma, atividades, ação social e indicadores.
 
 ## No ar
 
@@ -13,7 +13,7 @@ GitHub Pages: https://rangeljfs.github.io/starbem/
 1. **Contexto** — propósito do programa e alinhamento à NR-1
 2. **NR-1 em dados** — cenário dos riscos psicossociais no Brasil (dados do INSS/ANAMT, prazos de fiscalização e exigências da norma)
 3. **Objetivos** — o que o programa quer alcançar
-4. **Como promover** — 8 frentes de ação
+4. **Como promover** — 7 frentes de ação
 5. **Público e cronograma** — 10 semanas, 1 atividade por semana
 6. **Atividades** — cardápio de experiências online e presenciais
 7. **Ação social** — campanha solidária (Páscoa)

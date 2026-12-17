@@ -91,11 +91,53 @@
 
   /* teclado */
   document.addEventListener('keydown', function (e) {
+    if (e.key === ' ' && e.target.closest && e.target.closest('.acoes')) return; // espaço aciona o botão focado
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); prox(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); ant(); }
     else if (e.key === 'Home') { irPara(0); }
     else if (e.key === 'End') { irPara(total - 1); }
   });
+
+  /* tela cheia */
+  var btnTela = document.querySelector('.btn-tela');
+  var raiz = document.documentElement;
+  function telaAtiva() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function atualizaTela() {
+    var cheia = !!telaAtiva();
+    var rotulo = cheia ? 'Sair da tela cheia' : 'Tela cheia';
+    btnTela.classList.toggle('cheia', cheia);
+    btnTela.setAttribute('aria-label', rotulo);
+    btnTela.title = rotulo;
+  }
+  if (raiz.requestFullscreen || raiz.webkitRequestFullscreen) {
+    btnTela.addEventListener('click', function (e) {
+      var p = telaAtiva()
+        ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+        : (raiz.requestFullscreen || raiz.webkitRequestFullscreen).call(raiz);
+      if (p && p.catch) p.catch(function () {});
+      if (e.detail) btnTela.blur(); // clique de mouse: devolve o teclado para os slides
+    });
+    document.addEventListener('fullscreenchange', atualizaTela);
+    document.addEventListener('webkitfullscreenchange', atualizaTela);
+  } else {
+    btnTela.hidden = true; // ex.: iPhone não permite tela cheia em páginas
+  }
+
+  /* menu de 3 pontinhos (no mouse também abre ao passar por cima, via CSS) */
+  var menu = document.querySelector('.menu');
+  var btnMenu = document.querySelector('.btn-menu');
+  function abreMenu(sim) {
+    menu.classList.toggle('aberto', sim);
+    btnMenu.setAttribute('aria-expanded', sim ? 'true' : 'false');
+  }
+  btnMenu.addEventListener('click', function (e) {
+    abreMenu(!menu.classList.contains('aberto'));
+    if (e.detail) btnMenu.blur();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) || e.target.closest('.btn-pdf')) abreMenu(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abreMenu(false); });
 
   /* roda do mouse (com trava para não pular vários) */
   var travaWheel = false;

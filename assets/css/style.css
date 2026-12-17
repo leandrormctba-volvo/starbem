@@ -153,16 +153,28 @@ body.escuro-prog .assinatura{color:rgba(255,255,255,.5)}
 .contador{font-weight:600;font-size:.82rem;letter-spacing:.14em;color:var(--tinta-45);font-variant-numeric:tabular-nums}
 .ctrl.escuro .contador{color:rgba(255,255,255,.65)}
 
-/* botão de baixar PDF */
-/* botão PDF fixo no canto superior direito em TODAS as telas (desktop e mobile) */
-.btn-pdf{position:fixed;top:18px;right:24px;z-index:40;display:inline-flex;align-items:center;gap:7px;
-  height:40px;padding:0 17px;border:1px solid var(--ouro);border-radius:2px;
-  background:var(--ouro);color:#06313a;box-shadow:0 4px 14px rgba(0,0,0,.22);
-  font-family:inherit;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s}
+/* ações no canto superior direito: tela cheia + menu de 3 pontinhos */
+.acoes{position:fixed;top:18px;right:24px;z-index:41;display:flex;gap:8px}
+.btn-acao{width:40px;height:40px;padding:0;border-radius:2px;border:1px solid var(--linha-forte);background:var(--branco);color:var(--tinta);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.btn-acao svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-acao .ic-pontos{fill:currentColor;stroke:none}
+.btn-acao:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+body.escuro-prog .btn-acao{background:rgba(6,49,58,.55);border-color:rgba(255,255,255,.3);color:#fff}
+body.escuro-prog .btn-acao:hover{background:#fff;border-color:#fff;color:var(--tinta)}
+.btn-acao:focus-visible,.btn-pdf:focus-visible{outline:2px solid var(--azul-claro);outline-offset:2px}
+.btn-tela[hidden],.btn-tela .ic-sair,.btn-tela.cheia .ic-entrar{display:none}
+.btn-tela.cheia .ic-sair{display:block}
+
+/* o PDF fica escondido; aparece ao passar o mouse ou clicar nos 3 pontinhos */
+.menu{position:relative}
+.menu-lista{position:absolute;top:100%;right:0;padding-top:8px;visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility .18s}
+.menu.aberto .menu-lista{visibility:visible;opacity:1;transform:none}
+@media (hover:hover){.menu:hover .menu-lista{visibility:visible;opacity:1;transform:none}}
+.btn-pdf{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 17px;border:1px solid var(--ouro);border-radius:2px;
+  background:var(--ouro);color:#06313a;box-shadow:0 4px 14px rgba(0,0,0,.22);white-space:nowrap;
+  font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;transition:.2s}
 .btn-pdf svg{width:17px;height:17px}
-.btn-pdf:hover{background:#ffcf33;border-color:#ffcf33;color:#06313a;transform:translateY(-1px)}
-/* mantém amarelo independente do tema da barra (o botão saiu da .ctrl visualmente) */
-.ctrl.escuro .btn-pdf,.ctrl.escuro .btn-pdf:hover{background:var(--ouro);border-color:var(--ouro);color:#06313a}
+.btn-pdf:hover{background:#ffcf33;border-color:#ffcf33}
 .btn-pdf:disabled{opacity:.5;cursor:default}
 
 /* overlay enquanto gera — só aparece quando tem a classe .on (nunca sozinho) */
@@ -434,7 +446,12 @@ body.escuro-prog .assinatura{color:rgba(255,255,255,.5)}
 /* ====================== DICA ====================== */
 
 /* ===== densidade p/ caber em 1 tela (projeção) ===== */
+/* quantidade ímpar de frentes: a última ocupa a linha inteira */
+.promo-lista .promo-item:last-child:nth-child(odd){grid-column:1/-1}
+.s-titulo{text-wrap:balance}
+
 @media (min-width:921px) and (max-height:840px){
+  #s6b .s-titulo{font-size:2.4rem}
   .slide{padding-top:clamp(58px,7vh,80px);padding-bottom:clamp(54px,6vh,72px)}
   #s9 .s-titulo,#s10 .s-titulo,#s11 .s-titulo{font-size:2rem}
   #s9 .eyebrow{margin-bottom:10px}
@@ -448,6 +465,7 @@ body.escuro-prog .assinatura{color:rgba(255,255,255,.5)}
   #s3 .ctx-img img{aspect-ratio:3/2.1}
   #s5 .graf-grid{margin-top:22px}
   #s5 .chart{height:clamp(160px,20vh,200px)}
+  #s7 .s-titulo{font-size:2.4rem}
   #s7 .promo-grid{margin-top:20px}
   #s7 .lead{margin-top:10px}
   #s6 .s-titulo{font-size:2rem}
@@ -547,8 +565,8 @@ body.escuro-prog .assinatura{color:rgba(255,255,255,.5)}
   .ctrl:not(.escuro){background:linear-gradient(0deg,var(--papel) 55%,rgba(241,244,245,0))}
   .seta{width:42px;height:42px}
 
-  /* no celular, botão PDF um pouco mais colado na borda pra não encostar na logo */
-  .btn-pdf{top:14px;right:16px;height:38px;padding:0 14px;font-size:.76rem}
+  /* no celular, ações um pouco mais coladas na borda pra não encostar na logo */
+  .acoes{top:12px;right:14px}
 
   /* topbar compacta */
   .topbar{padding:16px 20px}
